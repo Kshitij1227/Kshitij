@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>EMI Calculator</h1>
+      <p class="subtitle">Equated Monthly Installment</p>
+    </header>
+
+    <div class="calculator-wrapper">
+      <!-- Input Panel -->
+      <div class="input-panel">
+        <div class="input-group">
+          <label for="loanAmount">Loan Amount</label>
+          <div class="input-row">
+            <span class="currency-symbol">₹</span>
+            <input type="number" id="loanAmount" min="10000" max="100000000" value="1000000" />
+          </div>
+          <input type="range" id="loanAmountSlider" class="slider" min="10000" max="10000000" step="10000" value="1000000" />
+          <div class="range-labels">
+            <span>₹10K</span>
+            <span>₹1Cr</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="interestRate">Annual Interest Rate</label>
+          <div class="input-row">
+            <input type="number" id="interestRate" min="1" max="30" step="0.1" value="8.5" />
+            <span class="unit">%</span>
+          </div>
+          <input type="range" id="interestRateSlider" class="slider" min="1" max="30" step="0.1" value="8.5" />
+          <div class="range-labels">
+            <span>1%</span>
+            <span>30%</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="loanTenure">Loan Tenure</label>
+          <div class="tenure-toggle">
+            <button class="tenure-btn active" id="monthsBtn" onclick="setTenureType('months')">Months</button>
+            <button class="tenure-btn" id="yearsBtn" onclick="setTenureType('years')">Years</button>
+          </div>
+          <div class="input-row">
+            <input type="number" id="loanTenure" min="1" max="360" value="60" />
+            <span class="unit" id="tenureUnit">Mo</span>
+          </div>
+          <input type="range" id="loanTenureSlider" class="slider" min="1" max="360" step="1" value="60" />
+          <div class="range-labels">
+            <span id="tenureMin">1 Mo</span>
+            <span id="tenureMax">360 Mo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results-panel">
+        <div class="emi-display">
+          <span class="emi-label">Monthly EMI</span>
+          <span class="emi-amount" id="emiAmount">₹0</span>
+        </div>
+
+        <div class="summary-cards">
+          <div class="summary-card">
+            <span class="card-label">Principal Amount</span>
+            <span class="card-value" id="principalAmount">₹0</span>
+          </div>
+          <div class="summary-card highlight">
+            <span class="card-label">Total Interest</span>
+            <span class="card-value" id="totalInterest">₹0</span>
+          </div>
+          <div class="summary-card">
+            <span class="card-label">Total Payment</span>
+            <span class="card-value" id="totalPayment">₹0</span>
+          </div>
+        </div>
+
+        <!-- Donut Chart -->
+        <div class="chart-container">
+          <svg id="donutChart" viewBox="0 0 200 200" width="200" height="200">
+            <circle class="donut-bg" cx="100" cy="100" r="80" />
+            <circle class="donut-principal" id="donutPrincipal" cx="100" cy="100" r="80"
+              stroke-dasharray="0 502.65"
+              stroke-dashoffset="125.66"
+              transform="rotate(-90 100 100)" />
+            <circle class="donut-interest" id="donutInterest" cx="100" cy="100" r="80"
+              stroke-dasharray="0 502.65"
+              stroke-dashoffset="125.66"
+              transform="rotate(-90 100 100)" />
+            <text x="100" y="96" text-anchor="middle" class="chart-center-label">Breakup</text>
+            <text x="100" y="114" text-anchor="middle" class="chart-center-pct" id="interestPct">0%</text>
+            <text x="100" y="127" text-anchor="middle" class="chart-center-sub">interest</text>
+          </svg>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot principal"></span> Principal</div>
+            <div class="legend-item"><span class="legend-dot interest"></span> Interest</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amortization Table Toggle -->
+    <div class="amortization-section">
+      <button class="toggle-btn" id="toggleAmortization" onclick="toggleAmortization()">
+        View Amortization Schedule ▼
+      </button>
+      <div id="amortizationContainer" class="amortization-container hidden">
+        <div class="table-controls">
+          <label>View by:
+            <select id="amortView" onchange="renderAmortization()">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table id="amortTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Period</th>
+                <th>EMI</th>
+                <th>Principal</th>
+                <th>Interest</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="amortBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
